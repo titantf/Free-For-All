@@ -84,7 +84,7 @@ public void OnClientPutInServer(int iClient)
 	SDKHook(iClient, SDKHook_PreThinkPost, FriendlyPushApart);
 }
 
-public Action Event_PlayerSpawn(Event hEvent, const char[] sEventName, bool bDontBroadcast)
+public void Event_PlayerSpawn(Event hEvent, const char[] sEventName, bool bDontBroadcast)
 {
 	int iClient = GetClientOfUserId(hEvent.GetInt("userid"));
 	if (IsPlayerAlive(iClient) && GetClientTeam(iClient) != 0 && GetClientTeam(iClient) != 1)
@@ -102,7 +102,7 @@ public Action Event_PlayerSpawn(Event hEvent, const char[] sEventName, bool bDon
 	}
 }
 
-public Action Event_PlayerDeath(Event hEvent, const char[] sEventName, bool bDontBroadcast)
+public void Event_PlayerDeath(Event hEvent, const char[] sEventName, bool bDontBroadcast)
 {
 	int iClient = GetClientOfUserId(hEvent.GetInt("userid"));
 	if (iClient > 0)
@@ -114,6 +114,8 @@ public Action Timer_RespawnPlayer(Handle hTimer, int iClient)
 {
 	ChangeClientTeam(iClient, 2);
 	TF2_RespawnPlayer(iClient);
+	
+	return Plugin_Stop;
 }
 
 public Action Event_PlayerDeathPre(Event hEvent, const char[] sEventName, bool bDontBroadcast)
@@ -545,7 +547,7 @@ stock int PrecacheParticleSystem(const char[] sParticleSystem)
 			return INVALID_STRING_INDEX;
 			
 		AddToStringTable(iParticleEffectNames, sParticleSystem);
-		iIndex = numStrings;
+		iIndex = iNumStrings;
 	}
 	
 	return iIndex;
